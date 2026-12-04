@@ -1,0 +1,230 @@
+@import "./styles/layout.css";
+@import "./styles/pages.css";
+@import "./styles/modals.css";
+
+/* ==========================================================================
+   Velora Fine Fragrances — SKINN-Inspired Editorial Luxury Theme (Bootstrap + CSS)
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f7f6f4;
+  --surface-warm: #f3efe9;
+  --border: #e6e3de;
+  --border-strong: #c9c3ba;
+
+  --text: #111111;
+  --text-secondary: #55524d;
+  --text-muted: #7a7670;
+
+  --primary: #111111;
+  --primary-hover: #2c2c2c;
+  --accent: #b08d57;
+  --accent-soft: #faf6ef;
+  --accent-border: #e5d8c1;
+
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --success-border: #bbf7d0;
+
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-sm: 0 8px 24px rgba(17, 17, 17, 0.06);
+  --shadow-md: 0 14px 36px rgba(17, 17, 17, 0.12);
+  --shadow-lg: 0 24px 56px rgba(17, 17, 17, 0.18);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bs-primary: #111111;
+  --bs-primary-rgb: 17, 17, 17;
+  --bs-link-color: #111111;
+  --bs-link-hover-color: #b08d57;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #111111;
+  --bs-border-color: #e6e3de;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+.page-section {
+  padding: 40px 0 72px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Bootstrap Theme Overrides */
+.btn {
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.18s ease;
+}
+
+.btn-lg {
+  padding: 12px 26px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  --bs-btn-bg: #111111;
+  --bs-btn-border-color: #111111;
+  --bs-btn-hover-bg: #2b2b2b;
+  --bs-btn-hover-border-color: #2b2b2b;
+  --bs-btn-active-bg: #000000;
+  --bs-btn-active-border-color: #000000;
+  text-transform: uppercase;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #111111;
+  --bs-btn-border-color: #d4cfc7;
+  --bs-btn-hover-bg: #111111;
+  --bs-btn-hover-border-color: #111111;
+  --bs-btn-hover-color: #ffffff;
+}
+
+.text-primary {
+  color: var(--accent) !important;
+}
+
+.progress-bar {
+  background-color: var(--primary);
+}
+
+.card {
+  border-color: var(--border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--border);
+  border-radius: 2px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #111111;
+  box-shadow: none;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--surface-muted);
+}
+
+.filter-tab-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-tab-btn:hover {
+  border-color: #111111;
+  color: #111111;
+}
+
+.filter-tab-btn.active {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.empty-state-box {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}

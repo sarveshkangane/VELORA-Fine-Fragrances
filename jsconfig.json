@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "forceConsistentCasingInFileNames": false,
+    "allowJs": true,
+    "checkJs": false
+  },
+  "include": ["src"]
+}

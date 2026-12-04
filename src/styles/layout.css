@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Layout Styles: Header, Mobile Drawer, Editorial ProductCard, Footer, Toast
+   ========================================================================== */
+
+.top-utility-strip {
+  background-color: #111111;
+  color: #f3efe9;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 7px 12px;
+}
+
+.site-header {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #111111;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+  margin-top: 2px;
+}
+
+.nav-item-link {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item-link:hover {
+  color: #111111;
+}
+
+.nav-item-link.active {
+  color: #111111;
+  border-bottom-color: #111111;
+}
+
+.badge-count {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-count.gold {
+  background-color: var(--accent);
+}
+
+/* Mobile Drawer */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(17, 17, 17, 0.45);
+  display: flex;
+}
+
+.mobile-drawer-panel {
+  width: 85%;
+  max-width: 320px;
+  height: 100%;
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mobile-nav-item.active {
+  color: var(--accent);
+}
+
+/* SKINN-Style Editorial Product Card */
+.product-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-card-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.04);
+}
+
+.product-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 8px;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+}
+
+.wishlist-pill-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wishlist-pill-btn:hover {
+  color: #111111;
+}
+
+.wishlist-pill-btn.active {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.product-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.product-card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.product-card-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.product-card-notes {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.product-card-foot {
+  padding: 0 16px 16px;
+}
+
+/* Dark Editorial Footer (SKINN-inspired) */
+.site-footer {
+  background-color: #111111;
+  color: #d6d3cd;
+  padding: 52px 0 28px;
+}
+
+.site-footer .brand-wordmark {
+  color: #ffffff;
+}
+
+.footer-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-link {
+  color: #b8b3ab;
+  font-size: 13px;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+/* Toast */
+.toast-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.toast-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 2px;
+  background-color: #111111;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toast-box.error {
+  background-color: var(--danger);
+}
+
+@media (max-width: 575.98px) {
+  .top-utility-strip {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 6px 10px;
+  }
+
+  .brand-wordmark {
+    font-size: 21px;
+    letter-spacing: 0.12em;
+  }
+
+  .toast-wrap {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast-box {
+    width: 100%;
+    justify-content: center;
+  }
+}

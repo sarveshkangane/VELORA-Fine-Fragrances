@@ -1,0 +1,728 @@
+/* ==========================================================================
+   Page Styles: Home, Collection Catalog, Cart, About, Contact, Tracking
+   ========================================================================== */
+
+/* Editorial Hero */
+.hero-section {
+  background-color: var(--surface-warm);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: #111111;
+}
+
+.hero-featured-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-featured-stage {
+  background-color: var(--surface-muted);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.hero-featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 3D Perfume Bottle Hero Slider */
+.hero-3d-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bottle-3d-stage {
+  position: relative;
+  height: 310px;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f4efe8 75%, #ebe4d9 100%);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bottle-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bottle-nav-btn:hover {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.bottle-nav-btn.left {
+  left: 12px;
+}
+
+.bottle-nav-btn.right {
+  right: 12px;
+}
+
+.bottle-3d-scene {
+  perspective: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes bottleSlideEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.bottle-slide-enter {
+  animation: bottleSlideEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottle-3d-rig {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottle-cap {
+  width: 48px;
+  height: 38px;
+  border-radius: 4px 4px 2px 2px;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.2);
+  transform: translateZ(18px);
+}
+
+.bottle-cap-top {
+  position: absolute;
+  inset: 3px 6px auto 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.bottle-collar {
+  width: 30px;
+  height: 10px;
+  border-radius: 2px;
+  transform: translateZ(16px);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.bottle-body {
+  position: relative;
+  border: 1.5px solid;
+  transform-style: preserve-3d;
+  transform: translateZ(12px);
+  box-shadow:
+    inset 6px 0 14px rgba(255, 255, 255, 0.45),
+    inset -8px 0 16px rgba(0, 0, 0, 0.16),
+    inset 0 -14px 18px rgba(255, 255, 255, 0.25),
+    0 18px 28px rgba(17, 17, 17, 0.18);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottle-tube {
+  position: absolute;
+  top: 0;
+  bottom: 18px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.25));
+  z-index: 1;
+}
+
+.bottle-liquid {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 12px;
+  top: 26%;
+  z-index: 1;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+}
+
+.bottle-gloss {
+  position: absolute;
+  top: 10px;
+  bottom: 14px;
+  left: 12px;
+  width: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bottle-side-depth {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -12px;
+  width: 14px;
+  border: 1px solid;
+  transform: rotateY(75deg);
+  transform-origin: left center;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.bottle-label {
+  position: relative;
+  z-index: 4;
+  width: 78%;
+  padding: 12px 8px;
+  border: 1px solid;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bottle-label-brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.bottle-label-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.bottle-label-meta {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+.bottle-pedestal-shadow {
+  width: 130px;
+  height: 16px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.25) 0%, rgba(17, 17, 17, 0) 72%);
+}
+
+.bottle-slider-pill {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bottle-slider-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.bottle-slider-pill.active .bottle-slider-bar {
+  background-color: #111111;
+}
+
+.bottle-slider-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottle-slider-pill.active .bottle-slider-name {
+  color: #111111;
+}
+
+.bottle-range-slider {
+  width: 100%;
+  accent-color: #111111;
+  cursor: pointer;
+}
+
+/* Category Editorial Cards */
+.category-card {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  padding: 24px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.category-card:hover {
+  border-color: #111111;
+  background-color: #ffffff;
+}
+
+/* Interactive Explore the House Section */
+.explore-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.explore-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.explore-card.active {
+  border-color: #111111;
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.09);
+}
+
+.explore-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.explore-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.explore-card:hover .explore-card-img,
+.explore-card.active .explore-card-img {
+  transform: scale(1.05);
+}
+
+.explore-card-index {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 7px;
+  background-color: rgba(17, 17, 17, 0.82);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.explore-card-count {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.explore-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+.explore-card.active .explore-card-body {
+  background-color: var(--accent-soft);
+}
+
+@keyframes spotlightFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.explore-spotlight {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  padding: 24px;
+  animation: spotlightFadeIn 0.25s ease;
+}
+
+.spotlight-item-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.spotlight-item-card:hover {
+  border-color: #111111;
+  box-shadow: var(--shadow-xs);
+}
+
+.spotlight-item-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.spotlight-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotlight-quick-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Scent Finder Section */
+.scent-finder-wrap {
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border);
+  padding: 32px;
+}
+
+.scent-match-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  animation: spotlightFadeIn 0.25s ease;
+}
+
+.scent-match-media {
+  aspect-ratio: 4 / 5;
+  background-color: var(--surface-muted);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.scent-match-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Craft Promise Strip */
+.craft-strip {
+  background-color: var(--surface-muted);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0;
+}
+
+/* Collection Page Header Banner (SKINN /shop/men style) */
+.collection-banner {
+  background-color: var(--surface-warm);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0;
+  margin-bottom: 28px;
+}
+
+.collection-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Catalog Filter Bar */
+.search-input-wrap {
+  position: relative;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input-field {
+  padding-left: 36px;
+  padding-right: 60px;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Cart */
+.cart-thumb {
+  width: 72px;
+  height: 84px;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-val {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cart-summary-sticky {
+  position: sticky;
+  top: 88px;
+}
+
+@media (max-width: 991px) {
+  .cart-summary-sticky {
+    position: static;
+  }
+}
+
+/* About */
+.about-story-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Contact FAQ */
+.faq-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.faq-item.open {
+  border-color: #111111;
+}
+
+.faq-trigger {
+  width: 100%;
+  padding: 16px 18px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding: 12px 18px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* Order Tracking Timeline */
+.timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.timeline-dot.completed {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+.timeline-dot.current {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.timeline-dot.cancelled {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding: 32px 0 40px;
+  }
+
+  .hero-3d-card {
+    padding: 16px;
+  }
+
+  .bottle-3d-stage {
+    height: 270px;
+  }
+
+  .explore-spotlight {
+    padding: 16px;
+  }
+
+  .scent-finder-wrap {
+    padding: 20px 16px;
+  }
+
+  .scent-match-card {
+    padding: 16px;
+  }
+
+  .collection-banner {
+    padding: 26px 0;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bottle-3d-stage {
+    height: 245px;
+  }
+
+  .bottle-3d-scene {
+    transform: scale(0.86);
+  }
+
+  .bottle-nav-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bottle-nav-btn.left {
+    left: 8px;
+  }
+
+  .bottle-nav-btn.right {
+    right: 8px;
+  }
+
+  .bottle-slider-name {
+    display: none;
+  }
+
+  .scent-match-media {
+    aspect-ratio: 16 / 10;
+    max-height: 220px;
+  }
+
+  .cart-thumb {
+    width: 60px;
+    height: 70px;
+  }
+}
